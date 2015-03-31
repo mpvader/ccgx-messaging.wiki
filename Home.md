@@ -1,4 +1,7 @@
 # CCGX Messaging
+
+To discuss, please use this page: 
+
 ## Existing situation
 - Internally, the CCGX uses D-Bus to share data. See http://www.victronenergy.com/live/open_source:ccgx:start for an overview.
 - To send data to the VRM database, it uses HTTP POST requests to the VRM Database API, at the configured log interval. And on top of that, certain events cause it to send an extra request. For example when a Multi changes from Absorption to Invert. This whole mechanism (vrmlogger -> vrm-log-backend) is one way. It sends a snapshot of all running values (voltages/currents/etc). Configuration values (firmware version/productid) and historic values (BMV-Lowest voltage/BMV-highest voltage/etc) are only sent when changed.
