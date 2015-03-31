@@ -48,7 +48,7 @@ Configuration is done in the VRM Database. TODO: how to do this on the intranet-
 ## Interesting reads
 - To leisurely read up on MQTT, read the excellent series on http://www.hivemq.com/mqtt-essentials-wrap-up/.
 - WAMP vs MQTT: http://wamp.ws/compared/
+- mqtt/dbus basic project for on CCGX: https://github.com/mpvader/dbus-mqtt
 
 ## Discussion
  feel welcome to add your input here.
-
