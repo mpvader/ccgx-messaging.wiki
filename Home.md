@@ -15,7 +15,7 @@ To discuss, you are welcome to edit this page, and just add content at the botto
 - The HTTP post requests can generate quite a high data consumption, which is a problem for users in remote areas, using satellite uplinks for example. And, when moving over to HTTPS, data consumption will increase even further.
 - Pubnub doesn't really fit the profile:
   - it is commercial, not free. Does not match our CCGX / open source / community philosophy.
-  - it is hosted: cannot be used on networks that are not connected to internet. Image for example a boat, with phones/tablets and a CCGX
+  - it is hosted: cannot be used on networks that are not connected to internet (intranet-use-case). Image for example a boat, with phones/tablets and a CCGX
 
 
 ## Optional solutions - protocols
@@ -33,4 +33,13 @@ For example
 ### Security
 Several topics:
 - Encryption
-- Authentication, including ACLs on topics
+
+#### Authentication, including ACLs on topics
+Levels in mind are:
+  - View : view data only
+  - Operator : view and operate (turn on/off etc) <- or is this too fine grained? At first at least leave space for it.
+  - Owner : view and do basic control / configuration
+  - Dealer : do firmware updates / change configuration etc.
+  - Superuser :  <- not sure if this is needed, at least leave space.
+
+Configuration is done in the VRM Database. TODO: how to do this on the intranet-use-case?
