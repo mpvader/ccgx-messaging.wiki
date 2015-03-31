@@ -1,6 +1,6 @@
 # CCGX Messaging
 
-To discuss, please use this page: 
+To discuss, you are welcome to edit this page, and just add content at the bottom. 
 
 ## Existing situation
 - Internally, the CCGX uses D-Bus to share data. See http://www.victronenergy.com/live/open_source:ccgx:start for an overview.
