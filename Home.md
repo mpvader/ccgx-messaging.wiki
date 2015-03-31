@@ -1,0 +1,32 @@
+# CCGX Messaging
+## Existing situation
+- Internally, the CCGX uses D-Bus to share data. See http://www.victronenergy.com/live/open_source:ccgx:start for an overview.
+- To send data to the VRM database, it uses HTTP POST requests to the VRM Database API, at the configured log interval. And on top of that, certain events cause it to send an extra request. For example when a Multi changes from Absorption to Invert. This whole mechanism (vrmlogger -> vrm-log-backend) is one way. It sends a snapshot of all running values (voltages/currents/etc). Configuration values (firmware version/productid) and historic values (BMV-Lowest voltage/BMV-highest voltage/etc) are only sent when changed.
+- Lately, some use cases made us implement bidirectional communication:
+  - Remotely perform firmware updates: sit behind your PC in Guatemala, and update an MPPT that is connected to a CCGX in the Netherlands.
+  - Have live updates in a webbrowser or the [VRM App](https://github.com/victronenergy/apps_vrm_ios). Since the HTTP POST requests have a minimum interval of one minute, it will never look real time to a user. Pubsub is perfect to have the webbrowser/app subscribe to the right channel, and have updates every second. 
+- Obviously a direct connection between the PC in Guatemala and the CCGX in NL is difficult, so a middle man is necessary. We chose publish/subscribe with a broker in the middle, and then a solution that we were familiar with from an earlier project: Pubnub. Pubnub is a commercial, hosted Publish/subscribe broker running its own protocol. See www.pubnub.com for more information.
+
+## Existing situation, possible improvements
+- The HTTP post requests can generate quite a high data consumption, which is a problem for users in remote areas, using satellite uplinks for example. And, when moving over to HTTPS, data consumption will increase even further.
+- Pubnub doesn't really fit the profile:
+  - it is commercial, not free. Does not match our CCGX / open source / community philosophy.
+  - it is hosted: cannot be used on networks that are not connected to internet. Image for example a boat, with phones/tablets and a CCGX
+
+
+## Optional solutions - protocols
+My idea is to stick with pubsub for the bidirectional communication. And perhaps we can also move the vrmlogger functionality to a pubsub solution. 
+
+- MQTT protocol, mosquitto, HyveMQ and many others
+- WAMP protocol, with crossbar.io as a possible solution
+
+### Topic structure
+/[vrmportalid]/name any topic here
+
+For example
+/847e40669664/LiveUpdates
+
+### Security
+Several topics:
+- Encryption
+- Authentication, including ACLs on topics
