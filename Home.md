@@ -19,10 +19,10 @@ To discuss, you are welcome to edit this page, and just add content at the botto
 
 
 ## Optional solutions - protocols
-My idea is to stick with pubsub for the bidirectional communication. And perhaps we can also move the vrmlogger functionality to a pubsub solution. 
+My idea is to stick with pubsub for the bidirectional communication. And perhaps we can also move the vrmlogger functionality to a pubsub solution. Run a broker locally on the ccgx to cater for the intranet-use-case. And then possibly bridge it to a public broker, either cloud hosted or hosted ourselves.
 
-- MQTT protocol, mosquitto, HyveMQ and many others
-- WAMP protocol, with crossbar.io as a possible solution
+- MQTT protocol, with brokers such as mosquitto, HyveMQ and many others
+- WAMP protocol, with bokrers such as crossbar.io as a possible solution
 
 ### Topic structure
 /[vrmportalid]/name any topic here
@@ -43,3 +43,11 @@ Levels in mind are:
   - Superuser :  <- not sure if this is needed, at least leave space.
 
 Configuration is done in the VRM Database. TODO: how to do this on the intranet-use-case?
+
+## Interesting reads
+- To leisurely read up on MQTT, read the excellent series on http://www.hivemq.com/mqtt-essentials-wrap-up/.
+- WAMP vs MQTT: http://wamp.ws/compared/
+
+## Discussion
+ feel welcome to add your input here.
+
