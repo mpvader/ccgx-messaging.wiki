@@ -1,6 +1,6 @@
 # CCGX Messaging
 
-To discuss, you are welcome to edit this page, and just add content at the bottom. 
+To discuss, you are welcome to edit this page, and just add content at the bottom, or add new pages to the wiki.
 
 ## Existing situation
 - Internally, the CCGX uses D-Bus to share data. See http://www.victronenergy.com/live/open_source:ccgx:start for an overview.
@@ -8,6 +8,7 @@ To discuss, you are welcome to edit this page, and just add content at the botto
 - Lately, some use cases made us implement bidirectional communication:
   - Remotely perform firmware updates: sit behind your PC in Guatemala, and update an MPPT that is connected to a CCGX in the Netherlands.
   - Have live updates in a webbrowser or the [VRM App](https://github.com/victronenergy/apps_vrm_ios). Since the HTTP POST requests have a minimum interval of one minute, it will never look real time to a user. Pubsub is perfect to have the webbrowser/app subscribe to the right channel, and have updates every second. 
+  - Remotely configure devices.
 - Obviously a direct connection between the PC in Guatemala and the CCGX in NL is difficult, so a middle man is necessary. We chose publish/subscribe with a broker in the middle, and then a solution that we were familiar with from an earlier project: Pubnub. Pubnub is a commercial, hosted Publish/subscribe broker running its own protocol. See www.pubnub.com for more information.
 
 ## Existing situation, possible improvements
