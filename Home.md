@@ -16,6 +16,7 @@ To discuss, you are welcome to edit this page, and just add content at the botto
 - Pubnub doesn't really fit the profile:
   - it is commercial, not free. Does not match our CCGX / open source / community philosophy.
   - it is hosted: cannot be used on networks that are not connected to internet (intranet-use-case). Image for example a boat, with phones/tablets and a CCGX
+- Security handling in our Pubnub implementation has been done in the client. It would be much better/cleaner to use the broker for authentication, topic-ACLs, etc. 
 
 
 ## Optional solutions - protocols
