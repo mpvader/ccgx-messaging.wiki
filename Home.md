@@ -42,6 +42,10 @@ For example:
     /847e40669664/vebus/0/Ac/ActiveIn/L1/Frequency
     etc. etc.
     /847e40669664/solarcharger/257/Dc/0/Voltage
+    /847e40669664/solarcharger/257/Dc/0/Current
+    etc. etc.
+    /847e40669664/solarcharger/258/Dc/0/Voltage
+    etc.
 
 the disadvantage will be that every value change creates a single MQTT message. By grouping all together, or in a few groups, we can send the values by JSON, with a settable maximum rate. For example once or twice a second when someone is looking on his phone or webbrowser, and slightly lower when no-one is looking and the only goal of sending it is to store it in the VRM database.
 
@@ -52,13 +56,15 @@ Grouping example 1:
 Grouping example 2:
 
     /847e40669664/vebus/0/Data
-    /847e40669664/vebus/0/Data
+    /847e40669664/solarcharger/257/Data
+    /847e40669664/solarcharger/258/Data
 
 Grouping example 3:
 
     /847e40669664/vebus/0/Ac
     /847e40669664/vebus/0/Dc
-    /847e40669664/solarcharger/0/Dc
+    /847e40669664/solarcharger/257/Dc
+    /847e40669664/solarcharger/258/Dc
 
 Etc, many options are possible.
 
