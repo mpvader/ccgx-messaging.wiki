@@ -47,18 +47,18 @@ the disadvantage will be that every value change creates a single MQTT message. 
 
 Grouping example 1:
 
-  /847e40669664/LiveFeed
+    /847e40669664/LiveFeed
 
 Grouping example 2:
 
-  /847e40669664/vebus/0/Data
-  /847e40669664/vebus/0/Data
+    /847e40669664/vebus/0/Data
+    /847e40669664/vebus/0/Data
 
 Grouping example 3:
 
-  /847e40669664/vebus/0/Ac
-  /847e40669664/vebus/0/Dc
-  /847e40669664/solarcharger/0/Dc
+    /847e40669664/vebus/0/Ac
+    /847e40669664/vebus/0/Dc
+    /847e40669664/solarcharger/0/Dc
 
 Etc, many options are possible.
 
