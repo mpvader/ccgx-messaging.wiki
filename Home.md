@@ -31,17 +31,17 @@ My idea is to:
 
 ### Topic structure
 
-  /[vrmportalid]/[productgroup]/[deviceinstance]/[dbuspath]
+    /[vrmportalid]/[productgroup]/[deviceinstance]/[dbuspath]
 
 For example:
 
-  /847e40669664/vebus/0/Ac/ActiveIn/Power
-  /847e40669664/vebus/0/Ac/ActiveIn/L1/Voltage
-  /847e40669664/vebus/0/Ac/ActiveIn/L1/Current
-  /847e40669664/vebus/0/Ac/ActiveIn/L1/Power
-  /847e40669664/vebus/0/Ac/ActiveIn/L1/Frequency
-  etc. etc.
-  /847e40669664/solarcharger/257/Dc/0/Voltage
+    /847e40669664/vebus/0/Ac/ActiveIn/Power
+    /847e40669664/vebus/0/Ac/ActiveIn/L1/Voltage
+    /847e40669664/vebus/0/Ac/ActiveIn/L1/Current
+    /847e40669664/vebus/0/Ac/ActiveIn/L1/Power
+    /847e40669664/vebus/0/Ac/ActiveIn/L1/Frequency
+    etc. etc.
+    /847e40669664/solarcharger/257/Dc/0/Voltage
 
 the disadvantage will be that every value change creates a single MQTT message. By grouping all together, or in a few groups, we can send the values by JSON, with a settable maximum rate. For example once or twice a second when someone is looking on his phone or webbrowser, and slightly lower when no-one is looking and the only goal of sending it is to store it in the VRM database.
 
