@@ -11,6 +11,11 @@ To discuss, you are welcome to edit this page, and just add content at the botto
   - Remotely configure devices.
 - Obviously a direct connection between the PC in Guatemala and the CCGX in NL is difficult, so a middle man is necessary. We chose publish/subscribe with a broker in the middle. As pubsub protocol/broker we chose a solution that we were familiar with from an earlier project: Pubnub. Pubnub is a commercial, hosted Publish/subscribe broker running its own protocol. See www.pubnub.com for more information.
 
+## Intermezzo - pubsub in a few wordt
+
+SUBSCRIBE, UNSUBSCRIBE and PUBLISH implement the Publish/Subscribe messaging paradigm where (citing Wikipedia) senders (publishers) are not programmed to send their messages to specific receivers (subscribers). Rather, published messages are characterized into channels, without knowledge of what (if any) subscribers there may be. Subscribers express interest in one or more channels, and only receive messages that are of interest, without knowledge of what (if any) publishers there are. This decoupling of publishers and subscribers can allow for greater scalability and a more dynamic network 
+From redis
+
 ## Possible improvements on the existing situation
 - The HTTP post requests can generate quite high data consumption, which is a problem for users in remote areas, using satellite uplinks for example. And, when moving over to HTTPS, data consumption will increase even further.
 - Pubnub doesn't really fit the profile:
