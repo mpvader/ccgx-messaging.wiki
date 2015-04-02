@@ -27,7 +27,7 @@ My idea is to:
 - bridge this local broker it to a public broker, either cloud hosted or hosted ourselves.
 
 - MQTT protocol, with brokers such as mosquitto, HyveMQ and many others
-- WAMP protocol, with bokrers such as crossbar.io as a possible solution
+- WAMP protocol, with brokers such as crossbar.io as a possible solution
 
 ### Topic structure
 
