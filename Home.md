@@ -26,7 +26,7 @@ My idea is to:
 - run a broker locally on the ccgx to cater for the intranet-use-case. 
 - bridge this local broker it to a public broker, either cloud hosted or hosted ourselves.
 
-- MQTT protocol, with brokers such as mosquitto, HyveMQ and many others
+- MQTT protocol, with brokers such as [Mosquitto](http://mosquitto.org/), [eMQTT](http://emqtt.io/), HyveMQ and many others
 - WAMP protocol, with brokers such as crossbar.io as a possible solution
 
 ### Topic structure
